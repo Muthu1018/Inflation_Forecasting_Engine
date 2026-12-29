@@ -1,0 +1,53 @@
+{
+  "model": "Damped-trend exponential smoothing",
+  "training_months": 36,
+  "parameters": {
+    "alpha": 0.95,
+    "beta": 0.04,
+    "phi": 0.95
+  },
+  "metrics": {
+    "mae": 0.197,
+    "rmse": 0.236,
+    "backtest_months": 12
+  },
+  "forecast": [
+    {
+      "month": "2026-01",
+      "forecast_inflation_pct": 2.64,
+      "lower_band_pct": 1.95,
+      "upper_band_pct": 3.32
+    },
+    {
+      "month": "2026-02",
+      "forecast_inflation_pct": 2.62,
+      "lower_band_pct": 1.65,
+      "upper_band_pct": 3.59
+    },
+    {
+      "month": "2026-03",
+      "forecast_inflation_pct": 2.6,
+      "lower_band_pct": 1.42,
+      "upper_band_pct": 3.79
+    },
+    {
+      "month": "2026-04",
+      "forecast_inflation_pct": 2.59,
+      "lower_band_pct": 1.22,
+      "upper_band_pct": 3.96
+    },
+    {
+      "month": "2026-05",
+      "forecast_inflation_pct": 2.58,
+      "lower_band_pct": 1.04,
+      "upper_band_pct": 4.11
+    },
+    {
+      "month": "2026-06",
+      "forecast_inflation_pct": 2.56,
+      "lower_band_pct": 0.88,
+      "upper_band_pct": 4.25
+    }
+  ],
+  "note": "Indicative forecast only. October 2025 CPI is missing, excluded and never estimated."
+}
