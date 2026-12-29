@@ -166,7 +166,7 @@ footer b{color:var(--muted)}
   .panel,.kpi{border-color:#ccc;background:#fff}
   .sub,.panel .p-sub,.kpi .k-note,footer{color:#444}
 }
-</style>
+.super-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}.super-card{background:linear-gradient(145deg,#0a1c36,#102646);border:1px solid #1d3a63;border-radius:18px;padding:20px}.super-card h3{margin:0 0 10px;color:#5eead4}.super-card p,.super-card li{color:#b7c8e2;line-height:1.65}.super-card ul{padding-left:20px}.api{font-family:"IBM Plex Mono",monospace;color:#fbbf24;word-break:break-all}</style>
 </head>
 <body>
 <div class="wrap">
@@ -314,6 +314,8 @@ footer b{color:var(--muted)}
   </section>
 </div>
 
+<section class="panel span2"><div class="panel-head"><div><h2>Project output &amp; recommendation</h2><p class="p-sub">What this system gives, how the forecast is produced, and how the warning should be used.</p></div></div><div class="super-grid"><div class="super-card"><h3>Current output</h3><p>Inflation is <b>2.65%</b> in Dec 2025: controlled, but still above the 2% target. The six-month model stays near <b>2.6%</b>, so the signal is stable rather than overheating.</p></div><div class="super-card"><h3>Prediction method</h3><p>Damped-trend exponential smoothing uses the latest 36 available inflation observations. Recent months receive more weight, the trend is damped, and October 2025 is excluded—not estimated.</p></div><div class="super-card"><h3>Early-warning action</h3><ul><li><b>≤2%:</b> normal monitoring</li><li><b>2–4%:</b> watch oil, food and policy rates</li><li><b>&gt;4%:</b> immediate policy and business-cost action</li></ul></div></div></section>
+<section class="panel span2"><div class="panel-head"><div><h2>Complete project architecture</h2><p class="p-sub">Python cleaning → MySQL analysis → Power BI dashboard → Flask API → live web dashboard.</p></div></div><div class="super-grid"><div class="super-card"><h3>Data &amp; database</h3><p>132 monthly records from 2015–2025, cleaned in Python and analysed with MySQL. Missing October 2025 CPI is flagged with <span class="api">is_cpi_missing</span>.</p></div><div class="super-card"><h3>Power BI</h3><p>Executive overview, indicator analysis and forecast pages with KPI cards, slicers, trend charts, category mix, scatter analysis and yearly summary.</p></div><div class="super-card"><h3>Flask API</h3><p class="api">/api/summary<br>/api/data?year=2025<br>/api/forecast?months=6<br>/api/insights</p><p>The API code is included in this GitHub repository for full-stack deployment.</p></div></div></section>
 <footer>
   <b>Method.</b> Built from the project's cleaned dataset (<span class="mono">inflation_economic_indicators_cleaned.csv</span>, 132 rows) prepared in Python, modelled in MySQL and visualised for Power BI. Inflation = CPI year-on-year %. Categories: Low ≤ 2%, Moderate 2–4%, High &gt; 4%. Correlations are Pearson coefficients over months where both series exist. Verified anchors: inflation peaked at <b>8.98% in Jun 2022</b>; Dec 2025 — inflation 2.65%, CPI 326.031, Fed Funds 3.72%, unemployment 4.4%, WTI $57.97.
 </footer>
@@ -369,6 +371,8 @@ function showTip(html,x,y){
   tip.style.left=Math.max(8,left)+"px"; tip.style.top=top+"px";
 }
 function hideTip(){ tip.style.opacity="0"; }
+window.addEventListener("scroll",hideTip,{passive:true});
+document.addEventListener("touchend",hideTip,{passive:true});
 function bindHover(el, htmlFn){
   el.addEventListener("mousemove",function(e){ showTip(htmlFn(), e.clientX, e.clientY); });
   el.addEventListener("mouseleave",hideTip);
@@ -711,10 +715,10 @@ function renderInsights(list){
   }).join("");
 }
 
-/* ---------- forecast (fixed: latest 24 obs) ---------- */
+/* ---------- forecast (fixed: latest 36 obs) ---------- */
 function computeForecast(){
   var obs=DATA.filter(function(d){return d.yoy!==null;});
-  var series=obs.slice(-24).map(function(d){return d.yoy;});
+  var series=obs.slice(-36).map(function(d){return d.yoy;});
   var best=null;
   for(var ai=5;ai<100;ai+=5)for(var bi=0;bi<60;bi+=5){
     [0.8,0.85,0.9,0.95,0.98,1].forEach(function(phi){
