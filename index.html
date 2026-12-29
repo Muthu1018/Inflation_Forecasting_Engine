@@ -425,7 +425,7 @@ function renderKpis(list){
     {c:"var(--blue)",label:"Unemployment · "+unLast.label,value:fmt(unLast.unemp,1),unit:"%",
      note:"Latest available in period"},
     {c:"var(--teal)",label:"WTI crude oil · "+wtiLast.label,value:"$"+fmt(wtiLast.wti),unit:"",
-     note:"<b>"+highCount+"</b> high-inflation months (&gt;4%) in period"}
+     note:"Latest available WTI crude-oil price"}
   ];
   document.getElementById("kpis").innerHTML=cards.map(function(k){
     return '<div class="kpi" style="--kc:'+k.c+'"><div class="k-label">'+k.label+'</div>'+
@@ -704,7 +704,7 @@ function renderInsights(list){
     "Inflation peaked at <span class=\"i-num\">"+fmt(peak.yoy)+"%</span> in <b>"+peak.label+"</b>; the period low was <span class=\"i-num teal\">"+fmt(trough.yoy)+"%</span> in <b>"+trough.label+"</b>.",
     "Latest inflation (<b>"+latest.label+"</b>) is <span class=\"i-num\">"+fmt(latest.yoy)+"%</span>, which is <b>"+fmt(Math.abs(diff))+" pts "+(diff>=0?"above":"below")+"</b> the period average of "+fmt(avg)+"%.",
     "Oil–inflation correlation is <span class=\"i-num teal\">r = "+fmt(oil.r)+"</span> ("+strength(oil.r)+") across "+oil.n+" months — higher WTI prices tended to coincide with higher inflation.",
-    "Fed-rate correlation is <span class=\"i-num teal\">r = "+fmt(fed.r)+"</span> ("+strength(fed.r)+"); unemployment correlation is <span class=\"i-num teal\">r = "+fmt(un.r)+"</span> ("+strength(un.r)+"). Policy moves lag inflation, so same-month correlation understates the response.",
+    "Fed-rate correlation is <span class=\"i-num teal\">r = "+fmt(fed.r)+"</span> ("+strength(fed.r)+"); unemployment correlation is <span class=\"i-num teal\">r = "+fmt(un.r)+"</span> ("+strength(un.r)+").",
     high.length
       ? "<b>"+high.length+" months</b> ("+(high.length/withYoy.length*100).toFixed(0)+"% of the period) ran above 4% inflation, from <b>"+firstHigh.label+"</b> to <b>"+lastHigh.label+"</b>."
       : "<b>No month</b> in this period exceeded 4% inflation — the whole period stayed in the Low/Moderate bands.",
