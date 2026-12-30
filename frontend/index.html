@@ -189,7 +189,7 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
 <header>
   <div class="eyebrow">Data Analytics Project · Python · MySQL · Power BI</div>
   <h1>Inflation Forecasting <span class="accent">Engine</span></h1>
-  <p class="sub">U.S. CPI inflation (year-on-year) tracked against the Federal Funds Rate, unemployment and WTI crude oil — monthly from January 2015 to December 2025, with a six-month indicative forecast for early 2026.</p>
+  <p class="sub">See how U.S. inflation changed from 2015 to 2025, what affects it, and what may happen in early 2026.</p>
   <div class="meta-row">
     <span class="chip"><b>132</b> monthly records</span>
     <span class="chip"><b>131</b> CPI observations</span>
@@ -200,12 +200,12 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
 </header>
 
 <section class="quick-guide" aria-label="How to use this dashboard">
-  <h2>👋 New here? Start in 30 seconds</h2>
-  <p>This dashboard shows how U.S. inflation changed from 2015 to 2025 and what may happen in early 2026. You do not need technical knowledge—just follow these steps.</p>
+  <h2>Start here</h2>
+  <p><b>Main answer:</b> Inflation is now <b>2.65%</b>. It peaked at <b>8.98%</b> in Jun 2022. Early 2026 forecast is about <b>2.6%</b>.</p>
   <div class="steps">
-    <div class="step"><b><span>1</span>Choose a period</b>Select all years, the COVID shock period, or recent years.</div>
-    <div class="step"><b><span>2</span>Compare a factor</b>See inflation beside interest rates, oil prices, or unemployment.</div>
-    <div class="step"><b><span>3</span>Read the result</b>Check the KPI cards, insights, forecast, and recommendation.</div>
+    <div class="step"><b><span>1</span>Choose a period</b>All years, shock years, or recent years.</div>
+    <div class="step"><b><span>2</span>Compare a factor</b>Interest rate, oil price, or unemployment.</div>
+    <div class="step"><b><span>3</span>Read the result</b>KPI cards → insights → forecast.</div>
   </div>
 </section>
 <nav class="quick-nav" aria-label="Dashboard sections">
@@ -257,16 +257,16 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
   <section class="panel">
     <div class="panel-head"><div>
       <h2>Yearly average inflation</h2>
-      <p class="p-sub">Mean CPI YoY % per calendar year in the selected period.</p>
+      <p class="p-sub">Average inflation for each year.</p>
     </div></div>
     <div id="yearChart"></div>
-    <p class="chart-note">Dashed line = 2% reference level. 2025 average uses <b>11 CPI months</b> (October missing).</p>
+    <p class="chart-note">Dashed line = 2%. 2025 uses 11 months.</p>
   </section>
 
   <section class="panel">
     <div class="panel-head"><div>
       <h2>Inflation category mix</h2>
-      <p class="p-sub">Share of months by inflation level in the selected period.</p>
+      <p class="p-sub">How many months were low, moderate, or high.</p>
     </div></div>
     <div class="donut-flex">
       <div id="donutChart"></div>
@@ -278,7 +278,7 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
   <section class="panel">
     <div class="panel-head"><div>
       <h2>Oil price vs inflation</h2>
-      <p class="p-sub">Each dot is one month. Line = least-squares regression.</p>
+      <p class="p-sub">Each dot is one month.</p>
     </div></div>
     <div id="scatterChart"></div>
     <p class="chart-note" id="scatterNote"></p>
@@ -287,7 +287,7 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
   <section class="panel" id="insights">
     <div class="panel-head"><div>
       <h2>Key insights</h2>
-      <p class="p-sub" id="insightsSub">Recalculated for the selected period.</p>
+      <p class="p-sub" id="insightsSub">For the selected period.</p>
     </div></div>
     <div class="insights" id="insights"></div>
   </section>
@@ -295,8 +295,8 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
   <section class="panel span2">
     <div class="panel-head">
       <div>
-        <h2>Six-month indicative forecast · Jan–Jun 2026</h2>
-        <p class="p-sub">Damped-trend exponential smoothing (Holt) fitted on the latest 36 available CPI YoY observations (Dec 2022 – Dec 2025, October 2025 excluded). Shaded band ≈ 80% uncertainty interval.</p>
+        <h2>Forecast · Jan–Jun 2026</h2>
+        <p class="p-sub">Based on the latest 36 available months. Shaded area shows uncertainty.</p>
       </div>
       <div class="legend">
         <span><span class="dot" style="background:var(--orange)"></span>Actual inflation</span>
@@ -305,24 +305,24 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
     </div>
     <div id="forecastChart"></div>
     <div class="fc-table" id="forecastTable"></div>
-    <p class="chart-note"><b>Indicative only — not an official forecast.</b> A statistical projection of the recent trend; it does not model future policy, energy or supply shocks. Parameters chosen by grid search minimising one-step-ahead error on the fitting window.</p>
+    <p class="chart-note"><b>Estimate only.</b> Future policy or oil shocks can change it.</p>
   </section>
 
   <section class="panel span2 dq">
-    <h2>Data quality — October 2025 <span class="badge">MISSING · NOT ESTIMATED</span></h2>
-    <p class="p-sub" style="color:#c9d9f2">October 2025 CPI is blank because the U.S. Bureau of Labor Statistics could not collect and publish it during the federal government shutdown. The value was <b style="color:#fff">not</b> filled with the previous month or an average — it is flagged and excluded from every calculation on this page.</p>
+    <h2>October 2025 data missing <span class="badge">MISSING · NOT ESTIMATED</span></h2>
+    <p class="p-sub" style="color:#c9d9f2">BLS could not collect October 2025 CPI during the government shutdown. We left it blank and excluded it from calculations.</p>
     <div class="dq-grid">
       <div class="dq-item">
-        <div class="dq-t">How it is flagged</div>
-        <p>The row stays in the dataset with <code>is_cpi_missing = True</code> and blank CPI fields, so the gap is visible in the trend line instead of being interpolated through.</p>
+        <div class="dq-t">Flagged</div>
+        <p><code>is_cpi_missing = True</code>. The chart shows a gap.</p>
       </div>
       <div class="dq-item">
-        <div class="dq-t">Effect on 2025 figures</div>
-        <p>All 2025 CPI averages use <b>11 months</b>, not 12. Category counts total 131 months. November 2025 CPI month-on-month is also blank, because it needs the missing October CPI as its base.</p>
+        <div class="dq-t">2025 average</div>
+        <p>Calculated using <b>11 months</b>, not 12.</p>
       </div>
       <div class="dq-item">
-        <div class="dq-t">What still exists for Oct 2025</div>
-        <p>Other indicators were published and are kept: Federal Funds Rate <b>4.09%</b> and WTI oil <b>$60.89</b>. Only CPI, CPI MoM/YoY, real rate and unemployment are blank for that month.</p>
+        <div class="dq-t">Available data</div>
+        <p>Fed Rate <b>4.09%</b> and oil <b>$60.89</b> are available.</p>
       </div>
     </div>
   </section>
@@ -342,11 +342,9 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
   </section>
 </div>
 
-<section class="panel span2" id="recommendation"><div class="panel-head"><div><h2>Project output &amp; recommendation</h2><p class="p-sub">What this system gives, how the forecast is produced, and how the warning should be used.</p></div></div><div class="super-grid"><div class="super-card"><h3>Current output</h3><p>Inflation is <b>2.65%</b> in Dec 2025: controlled, but still above the 2% target. The six-month model stays near <b>2.6%</b>, so the signal is stable rather than overheating.</p></div><div class="super-card"><h3>Prediction method</h3><p>Damped-trend exponential smoothing uses the latest 36 available inflation observations. Recent months receive more weight, the trend is damped, and October 2025 is excluded—not estimated.</p></div><div class="super-card"><h3>Early-warning action</h3><ul><li><b>≤2%:</b> normal monitoring</li><li><b>2–4%:</b> watch oil, food and policy rates</li><li><b>&gt;4%:</b> immediate policy and business-cost action</li></ul></div></div></section>
-<section class="panel span2"><div class="panel-head"><div><h2>Complete project architecture</h2><p class="p-sub">Python cleaning → MySQL analysis → Power BI dashboard → Flask API → live web dashboard.</p></div></div><div class="super-grid"><div class="super-card"><h3>Data &amp; database</h3><p>132 monthly records from 2015–2025, cleaned in Python and analysed with MySQL. Missing October 2025 CPI is flagged with <span class="api">is_cpi_missing</span>.</p></div><div class="super-card"><h3>Power BI</h3><p>Executive overview, indicator analysis and forecast pages with KPI cards, slicers, trend charts, category mix, scatter analysis and yearly summary.</p></div><div class="super-card"><h3>Flask API</h3><p class="api">/api/summary<br>/api/data?year=2025<br>/api/forecast?months=6<br>/api/insights</p><p>The API code is included in this GitHub repository for full-stack deployment.</p></div></div></section>
-<footer>
-  <b>Method.</b> Built from the project's cleaned dataset (<span class="mono">inflation_economic_indicators_cleaned.csv</span>, 132 rows) prepared in Python, modelled in MySQL and visualised for Power BI. Inflation = CPI year-on-year %. Categories: Low ≤ 2%, Moderate 2–4%, High &gt; 4%. Correlations are Pearson coefficients over months where both series exist. Verified anchors: inflation peaked at <b>8.98% in Jun 2022</b>; Dec 2025 — inflation 2.65%, CPI 326.031, Fed Funds 3.72%, unemployment 4.4%, WTI $57.97.
-</footer>
+<section class="panel span2" id="recommendation"><div class="panel-head"><div><h2>Output &amp; recommendation</h2><p class="p-sub">What the dashboard tells us.</p></div></div><div class="super-grid"><div class="super-card"><h3>Current output</h3><p>Inflation is <b>2.65%</b>: controlled, but above the 2% target.</p></div><div class="super-card"><h3>Prediction method</h3><p>Uses the latest 36 available months. October 2025 is excluded.</p></div><div class="super-card"><h3>Early-warning action</h3><ul><li><b>≤2%:</b> normal monitoring</li><li><b>2–4%:</b> watch oil, food and policy rates</li><li><b>&gt;4%:</b> immediate policy and business-cost action</li></ul></div></div></section>
+<section class="panel span2"><div class="panel-head"><div><h2>Project flow</h2><p class="p-sub">Python → MySQL → Power BI → Flask → Website</p></div></div><div class="super-grid"><div class="super-card"><h3>Data &amp; database</h3><p>132 monthly records, cleaned in Python and analysed in MySQL.</p></div><div class="super-card"><h3>Power BI</h3><p>3 pages: Overview, Analysis, Forecast.</p></div><div class="super-card"><h3>Flask API</h3><p class="api">/api/summary<br>/api/data?year=2025<br>/api/forecast?months=6<br>/api/insights</p><p>API code is in GitHub.</p></div></div></section>
+<footer><b>Note:</b> Low ≤2% · Moderate 2–4% · High &gt;4%. Peak inflation: <b>8.98%</b> (Jun 2022).</footer>
 </div>
 
 <div id="tooltip" role="status"></div>
