@@ -174,6 +174,13 @@ body{background:radial-gradient(1000px 520px at 88% -12%,rgba(53,224,194,.16),tr
 .kpis{gap:16px;margin-bottom:18px}.kpi{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-color:rgba(148,184,255,.17);box-shadow:0 18px 45px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);padding:20px 18px 17px}.kpi::before{height:2px;opacity:.9}.kpi .k-value{font-size:clamp(27px,2.8vw,36px)}
 .grid{gap:18px}.panel{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border-color:rgba(148,184,255,.16);box-shadow:0 22px 55px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.055);padding:24px}.panel h2{font-size:19px;letter-spacing:-.02em}.panel .p-sub{font-size:13.5px}.gridline{stroke:rgba(148,184,255,.09)}.axis text{fill:#8296b3;font-size:11px}.insight,.fc-cell,.super-card{background:rgba(255,255,255,.035);border-color:rgba(148,184,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.super-card{border-radius:20px;padding:22px}table{font-size:14px}td{border-bottom-color:rgba(148,184,255,.10);padding:13px 10px}footer{margin-top:34px}
 @media(max-width:760px){.wrap{padding:18px 13px 44px}.panel{padding:19px 16px}.kpis{gap:12px}}
+
+/* User-friendly guide */
+html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1px solid rgba(53,224,194,.28);border-radius:22px;background:linear-gradient(145deg,rgba(53,224,194,.11),rgba(255,255,255,.035));box-shadow:0 18px 45px rgba(0,0,0,.24)}
+.quick-guide h2{margin:0 0 8px;font-size:21px}.quick-guide p{margin:0;color:#c4d3e8;line-height:1.65}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}.step{padding:15px;border-radius:16px;background:rgba(5,9,20,.38);border:1px solid rgba(148,184,255,.15);color:#c4d3e8;line-height:1.55}.step b{display:block;color:#fff;margin-bottom:5px}.step span{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:7px;border-radius:50%;background:#14b8a6;color:#fff;font-size:13px}
+.quick-nav{position:sticky;top:10px;z-index:20;display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 4px;padding:10px;border:1px solid rgba(148,184,255,.16);border-radius:17px;background:rgba(8,17,31,.82);backdrop-filter:blur(16px)}.quick-nav a{color:#dce8f8;text-decoration:none;padding:9px 13px;border-radius:11px;background:rgba(255,255,255,.05);font-size:14px}.quick-nav a:hover{background:rgba(53,224,194,.16);color:#fff}
+.controls{align-items:end}.seg button,select,.btn{min-height:46px}.seg button{padding:11px 15px}select{padding:11px 38px 11px 14px}.btn{padding:11px 17px;cursor:pointer}.btn:focus-visible,.seg button:focus-visible,select:focus-visible,.quick-nav a:focus-visible{outline:3px solid rgba(53,224,194,.65);outline-offset:2px}
+@media(max-width:760px){.quick-guide{padding:18px 16px}.quick-nav{top:6px;flex-wrap:nowrap;overflow-x:auto}.quick-nav a{white-space:nowrap}.controls{display:grid;gap:16px}.seg{display:grid;grid-template-columns:1fr 1fr}.select-wrap{display:grid;gap:12px}select,.btn{width:100%}}
 </style>
 </head>
 <body>
@@ -192,7 +199,19 @@ body{background:radial-gradient(1000px 520px at 88% -12%,rgba(53,224,194,.16),tr
   </div>
 </header>
 
-<div class="controls">
+<section class="quick-guide" aria-label="How to use this dashboard">
+  <h2>👋 New here? Start in 30 seconds</h2>
+  <p>This dashboard shows how U.S. inflation changed from 2015 to 2025 and what may happen in early 2026. You do not need technical knowledge—just follow these steps.</p>
+  <div class="steps">
+    <div class="step"><b><span>1</span>Choose a period</b>Select all years, the COVID shock period, or recent years.</div>
+    <div class="step"><b><span>2</span>Compare a factor</b>See inflation beside interest rates, oil prices, or unemployment.</div>
+    <div class="step"><b><span>3</span>Read the result</b>Check the KPI cards, insights, forecast, and recommendation.</div>
+  </div>
+</section>
+<nav class="quick-nav" aria-label="Dashboard sections">
+  <a href="#overview">Overview</a><a href="#trend">Trend</a><a href="#insights">Insights</a><a href="#forecast">Forecast</a><a href="#recommendation">Recommendation</a>
+</nav>
+<div class="controls" id="overview">
   <div>
     <div class="ctl-label">Period filter</div>
     <div class="seg" id="periodSeg" role="group" aria-label="Period filter">
@@ -212,14 +231,15 @@ body{background:radial-gradient(1000px 520px at 88% -12%,rgba(53,224,194,.16),tr
         <option value="real">Real Interest Rate</option>
       </select>
     </div>
-    <button class="btn primary" id="csvBtn">↓ Filtered CSV</button>
+    <button class="btn" id="resetBtn" type="button">↺ Reset filters</button>
+    <button class="btn primary" id="csvBtn">↓ Download CSV</button>
   </div>
 </div>
 
 <section class="kpis" id="kpis" aria-label="Key indicators"></section>
 
 <div class="grid">
-  <section class="panel span2">
+  <section class="panel span2" id="trend">
     <div class="panel-head">
       <div>
         <h2 id="trendTitle">Inflation vs Federal Funds Rate</h2>
@@ -264,7 +284,7 @@ body{background:radial-gradient(1000px 520px at 88% -12%,rgba(53,224,194,.16),tr
     <p class="chart-note" id="scatterNote"></p>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="insights">
     <div class="panel-head"><div>
       <h2>Key insights</h2>
       <p class="p-sub" id="insightsSub">Recalculated for the selected period.</p>
@@ -322,7 +342,7 @@ body{background:radial-gradient(1000px 520px at 88% -12%,rgba(53,224,194,.16),tr
   </section>
 </div>
 
-<section class="panel span2"><div class="panel-head"><div><h2>Project output &amp; recommendation</h2><p class="p-sub">What this system gives, how the forecast is produced, and how the warning should be used.</p></div></div><div class="super-grid"><div class="super-card"><h3>Current output</h3><p>Inflation is <b>2.65%</b> in Dec 2025: controlled, but still above the 2% target. The six-month model stays near <b>2.6%</b>, so the signal is stable rather than overheating.</p></div><div class="super-card"><h3>Prediction method</h3><p>Damped-trend exponential smoothing uses the latest 36 available inflation observations. Recent months receive more weight, the trend is damped, and October 2025 is excluded—not estimated.</p></div><div class="super-card"><h3>Early-warning action</h3><ul><li><b>≤2%:</b> normal monitoring</li><li><b>2–4%:</b> watch oil, food and policy rates</li><li><b>&gt;4%:</b> immediate policy and business-cost action</li></ul></div></div></section>
+<section class="panel span2" id="recommendation"><div class="panel-head"><div><h2>Project output &amp; recommendation</h2><p class="p-sub">What this system gives, how the forecast is produced, and how the warning should be used.</p></div></div><div class="super-grid"><div class="super-card"><h3>Current output</h3><p>Inflation is <b>2.65%</b> in Dec 2025: controlled, but still above the 2% target. The six-month model stays near <b>2.6%</b>, so the signal is stable rather than overheating.</p></div><div class="super-card"><h3>Prediction method</h3><p>Damped-trend exponential smoothing uses the latest 36 available inflation observations. Recent months receive more weight, the trend is damped, and October 2025 is excluded—not estimated.</p></div><div class="super-card"><h3>Early-warning action</h3><ul><li><b>≤2%:</b> normal monitoring</li><li><b>2–4%:</b> watch oil, food and policy rates</li><li><b>&gt;4%:</b> immediate policy and business-cost action</li></ul></div></div></section>
 <section class="panel span2"><div class="panel-head"><div><h2>Complete project architecture</h2><p class="p-sub">Python cleaning → MySQL analysis → Power BI dashboard → Flask API → live web dashboard.</p></div></div><div class="super-grid"><div class="super-card"><h3>Data &amp; database</h3><p>132 monthly records from 2015–2025, cleaned in Python and analysed with MySQL. Missing October 2025 CPI is flagged with <span class="api">is_cpi_missing</span>.</p></div><div class="super-card"><h3>Power BI</h3><p>Executive overview, indicator analysis and forecast pages with KPI cards, slicers, trend charts, category mix, scatter analysis and yearly summary.</p></div><div class="super-card"><h3>Flask API</h3><p class="api">/api/summary<br>/api/data?year=2025<br>/api/forecast?months=6<br>/api/insights</p><p>The API code is included in this GitHub repository for full-stack deployment.</p></div></div></section>
 <footer>
   <b>Method.</b> Built from the project's cleaned dataset (<span class="mono">inflation_economic_indicators_cleaned.csv</span>, 132 rows) prepared in Python, modelled in MySQL and visualised for Power BI. Inflation = CPI year-on-year %. Categories: Low ≤ 2%, Moderate 2–4%, High &gt; 4%. Correlations are Pearson coefficients over months where both series exist. Verified anchors: inflation peaked at <b>8.98% in Jun 2022</b>; Dec 2025 — inflation 2.65%, CPI 326.031, Fed Funds 3.72%, unemployment 4.4%, WTI $57.97.
@@ -845,6 +865,12 @@ function toast(msg){
   var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3400);
 }
+
+document.getElementById("resetBtn").addEventListener("click",function(){
+  state.period="all"; state.compare="fed";
+  document.querySelectorAll("#periodSeg button").forEach(function(b){b.classList.toggle("active",b.dataset.period==="all");});
+  document.getElementById("compareSel").value="fed"; hideTip(); render(); toast("Filters reset to All 2015–2025.");
+});
 document.getElementById("csvBtn").addEventListener("click",function(){
   var list=rows(), p=PERIODS[state.period];
   var head="date,year,month,cpi,cpi_mom_pct,cpi_yoy_pct,fed_funds_rate,real_interest_rate,unemployment_rate,wti_oil_price,inflation_category,is_cpi_missing";
