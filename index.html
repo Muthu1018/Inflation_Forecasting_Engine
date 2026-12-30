@@ -182,7 +182,19 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
 .controls{align-items:end}.seg button,select,.btn{min-height:46px}.seg button{padding:11px 15px}select{padding:11px 38px 11px 14px}.btn{padding:11px 17px;cursor:pointer}.btn:focus-visible,.seg button:focus-visible,select:focus-visible,.quick-nav a:focus-visible{outline:3px solid rgba(53,224,194,.65);outline-offset:2px}
 @media(max-width:760px){.quick-guide{padding:18px 16px}.quick-nav{top:6px;flex-wrap:nowrap;overflow-x:auto}.quick-nav a{white-space:nowrap}.controls{display:grid;gap:16px}.seg{display:grid;grid-template-columns:1fr 1fr}.select-wrap{display:grid;gap:12px}select,.btn{width:100%}}
 </style>
-</head>
+<style id="simple-clean">
+.wrap{max-width:1120px;padding:24px 20px 48px}
+.meta-row,.quick-nav,.steps{display:none!important}
+.quick-guide{margin:22px 0;padding:20px 22px}
+.controls{margin:18px 0}
+.kpis{grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi:nth-child(n+4){display:none}
+.grid{gap:20px}
+.panel{padding:24px}
+.panel .p-sub,.chart-note{font-size:14px;line-height:1.6}
+h1{font-size:clamp(32px,5vw,50px)}
+@media(max-width:760px){.kpis{grid-template-columns:1fr}.wrap{padding:16px 13px 40px}}
+</style></head>
 <body>
 <div class="wrap">
 
@@ -342,8 +354,8 @@ html{scroll-behavior:smooth}.quick-guide{margin:26px 0 8px;padding:22px;border:1
   </section>
 </div>
 
-<section class="panel span2" id="recommendation"><div class="panel-head"><div><h2>Output &amp; recommendation</h2><p class="p-sub">What the dashboard tells us.</p></div></div><div class="super-grid"><div class="super-card"><h3>Current output</h3><p>Inflation is <b>2.65%</b>: controlled, but above the 2% target.</p></div><div class="super-card"><h3>Prediction method</h3><p>Uses the latest 36 available months. October 2025 is excluded.</p></div><div class="super-card"><h3>Early-warning action</h3><ul><li><b>≤2%:</b> normal monitoring</li><li><b>2–4%:</b> watch oil, food and policy rates</li><li><b>&gt;4%:</b> immediate policy and business-cost action</li></ul></div></div></section>
-<section class="panel span2"><div class="panel-head"><div><h2>Project flow</h2><p class="p-sub">Python → MySQL → Power BI → Flask → Website</p></div></div><div class="super-grid"><div class="super-card"><h3>Data &amp; database</h3><p>132 monthly records, cleaned in Python and analysed in MySQL.</p></div><div class="super-card"><h3>Power BI</h3><p>3 pages: Overview, Analysis, Forecast.</p></div><div class="super-card"><h3>Flask API</h3><p class="api">/api/summary<br>/api/data?year=2025<br>/api/forecast?months=6<br>/api/insights</p><p>API code is in GitHub.</p></div></div></section>
+
+
 <footer><b>Note:</b> Low ≤2% · Moderate 2–4% · High &gt;4%. Peak inflation: <b>8.98%</b> (Jun 2022).</footer>
 </div>
 
